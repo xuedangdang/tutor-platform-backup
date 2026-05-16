@@ -1,0 +1,63 @@
+{
+  "pages": [
+    "pages/teacher/list/list",
+    "pages/demand/list/list",
+    "pages/message/list/list",
+    "pages/profile/index/index",
+    "pages/auth/login/login",
+    "pages/teacher/detail/detail",
+    "pages/demand/detail/detail",
+    "pages/demand/publish/publish",
+    "pages/message/chat/chat",
+    "pages/order/list/list",
+    "pages/wallet/index/index",
+    "pages/wallet/topup/topup",
+    "pages/wallet/withdraw/withdraw",
+    "pages/wallet/withdraw-history/withdraw-history",
+    "pages/wallet/transactions/transactions",
+    "pages/profile/edit-teacher/edit-teacher",
+    "pages/profile/edit-parent/edit-parent",
+    "pages/profile/settings/settings"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "家教平台",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F5F5",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#4A90D9",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/teacher/list/list",
+        "text": "找老师",
+        "iconPath": "images/tab/teacher.png",
+        "selectedIconPath": "images/tab/teacher-active.png"
+      },
+      {
+        "pagePath": "pages/demand/list/list",
+        "text": "需求大厅",
+        "iconPath": "images/tab/demand.png",
+        "selectedIconPath": "images/tab/demand-active.png"
+      },
+      {
+        "pagePath": "pages/message/list/list",
+        "text": "消息",
+        "iconPath": "images/tab/message.png",
+        "selectedIconPath": "images/tab/message-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index/index",
+        "text": "我的",
+        "iconPath": "images/tab/profile.png",
+        "selectedIconPath": "images/tab/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

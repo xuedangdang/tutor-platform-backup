@@ -1,0 +1,42 @@
+<view class="page">
+  <loading wx:if="{{loading}}" visible="{{true}}" />
+
+  <block wx:else>
+    <!-- Balance card -->
+    <view class="balance-card">
+      <text class="balance-label">账户余额（元）</text>
+      <view class="balance-row flex-center">
+        <text class="balance-value" bindtap="toggleBalance">{{showBalance ? wallet.balance.toFixed(2) : '****'}}</text>
+        <text class="balance-eye" bindtap="toggleBalance">{{showBalance ? '👁' : '👁‍🗨'}}</text>
+      </view>
+      <view class="balance-actions flex">
+        <button class="balance-btn topup-btn" bindtap="onTopUp">充值</button>
+        <button class="balance-btn withdraw-btn" bindtap="onWithdraw">提现</button>
+      </view>
+    </view>
+
+    <!-- Summary -->
+    <view class="summary-row flex">
+      <view class="summary-item">
+        <text class="summary-val income">+¥{{wallet.totalIncome.toFixed(2)}}</text>
+        <text class="summary-label">累计收入</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-val expense">-¥{{wallet.totalExpense.toFixed(2)}}</text>
+        <text class="summary-label">累计支出</text>
+      </view>
+    </view>
+
+    <!-- Recent transactions -->
+    <view class="tx-section">
+      <view class="tx-header flex-between">
+        <text class="tx-title">最近交易</text>
+        <text class="tx-all" bindtap="onAllTransactions">查看全部 ›</text>
+      </view>
+      <view class="tx-list card">
+        <transaction-item wx:for="{{transactions}}" wx:key="id" transaction="{{item}}" />
+        <text wx:if="{{transactions.length === 0}}" class="tx-empty">暂无交易记录</text>
+      </view>
+    </view>
+  </block>
+</view>

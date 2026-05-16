@@ -1,0 +1,30 @@
+<view class="page">
+  <view class="topup-header">
+    <text class="topup-title">选择充值金额</text>
+  </view>
+
+  <view class="amount-grid">
+    <view
+      wx:for="{{amounts}}"
+      wx:key="*this"
+      class="amount-item {{selectedAmount === item ? 'selected' : ''}}"
+      data-amount="{{item}}"
+      bindtap="onAmountTap"
+    >
+      <text class="amount-num">¥{{item}}</text>
+    </view>
+  </view>
+
+  <view class="custom-input">
+    <text class="custom-label">其他金额</text>
+    <view class="custom-wrap">
+      <text class="custom-unit">¥</text>
+      <input class="custom-field" type="digit" placeholder="输入金额" value="{{customAmount}}" bindinput="onCustomInput" />
+    </view>
+  </view>
+
+  <view class="topup-btn-wrap">
+    <button class="btn btn-primary btn-block" bindtap="onTopUp" loading="{{loading}}">确认充值</button>
+    <text class="topup-tip">模拟充值，实际支付将调起微信支付</text>
+  </view>
+</view>

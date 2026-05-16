@@ -1,0 +1,23 @@
+.page { min-height: 100vh; background: #fff; padding: 30rpx; }
+.section-title { display: block; font-size: var(--font-lg); font-weight: 600; margin-bottom: 30rpx; }
+
+.type-switch { background: #F5F5F5; border-radius: var(--radius-sm); padding: 6rpx; margin-bottom: 30rpx; }
+.type-option { flex: 1; text-align: center; padding: 16rpx; border-radius: 6rpx; font-size: var(--font-sm); color: var(--color-text-secondary); }
+.type-option.active { background: #fff; color: var(--color-primary); font-weight: 500; box-shadow: 0 1rpx 4rpx rgba(0,0,0,0.08); }
+
+.form-item { margin-bottom: 30rpx; }
+.form-label { display: block; font-size: var(--font-sm); color: var(--color-text-secondary); margin-bottom: 12rpx; }
+.form-input { width: 100%; height: 80rpx; padding: 0 20rpx; font-size: var(--font-md); border: 1rpx solid var(--color-border); border-radius: var(--radius-sm); }
+
+.balance-info { background: var(--color-primary-bg); border-radius: var(--radius-md); padding: 30rpx; text-align: center; margin-bottom: 20rpx; }
+.balance-label { display: block; font-size: var(--font-sm); color: var(--color-text-secondary); margin-bottom: 10rpx; }
+.balance-num { font-size: 48rpx; font-weight: 700; color: var(--color-primary); }
+
+.account-info { display: flex; align-items: center; gap: 12rpx; margin-bottom: 30rpx; padding: 16rpx 20rpx; background: #F9F9F9; border-radius: var(--radius-sm); }
+.account-tag { font-size: var(--font-xs); color: #fff; background: var(--color-primary); padding: 4rpx 14rpx; border-radius: 4rpx; }
+.account-no { font-size: var(--font-sm); color: var(--color-text-secondary); }
+
+.amount-input-wrap { display: flex; align-items: center; border: 1rpx solid var(--color-border); border-radius: var(--radius-sm); padding: 0 20rpx; }
+.amount-unit { font-size: var(--font-xl); font-weight: 600; color: var(--color-text); margin-right: 10rpx; }
+.amount-input { flex: 1; height: 80rpx; font-size: var(--font-xl); font-weight: 600; }
+.withdraw-tip { display: block; text-align: center; font-size: var(--font-xs); color: var(--color-text-light); margin-top: 20rpx; }

@@ -1,0 +1,11 @@
+.page { min-height: 100vh; background: #fff; }
+.form { padding: 30rpx; }
+.form-item { margin-bottom: 30rpx; }
+.form-label { display: block; font-size: var(--font-sm); color: var(--color-text-secondary); margin-bottom: 12rpx; }
+.form-input { width: 100%; height: 80rpx; padding: 0 20rpx; font-size: var(--font-md); border: 1rpx solid var(--color-border); border-radius: var(--radius-sm); }
+.form-textarea { width: 100%; height: 200rpx; padding: 20rpx; font-size: var(--font-md); border: 1rpx solid var(--color-border); border-radius: var(--radius-sm); }
+.char-count { text-align: right; font-size: var(--font-xs); color: var(--color-text-light); margin-top: 8rpx; }
+.picker-val { height: 80rpx; line-height: 80rpx; padding: 0 20rpx; font-size: var(--font-md); border: 1rpx solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-placeholder); }
+.form-row { display: flex; align-items: center; gap: 16rpx; }
+.form-sep { font-size: var(--font-lg); color: var(--color-text-light); padding-top: 40rpx; }
+.flex-1 { flex: 1; }

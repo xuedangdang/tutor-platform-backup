@@ -1,0 +1,40 @@
+<view class="page">
+  <filter-bar
+    filters="{{filters}}"
+    activeKey="{{activeFilter}}"
+    selectedValues="{{selectedValues}}"
+    bindfilteropen="onFilterOpen"
+    bindfilterclose="onFilterClose"
+    bindreset="onFilterReset"
+  />
+
+  <filter-dropdown
+    visible="{{activeFilter !== ''}}"
+    options="{{activeFilterOptions}}"
+    selectedValue="{{selectedValues[activeFilter]}}"
+    bindconfirm="onFilterConfirm"
+    bindcancel="onFilterClose"
+  />
+
+  <!-- Initial loading -->
+  <loading wx:if="{{loading && teachers.length === 0}}" visible="{{true}}" />
+
+  <!-- Empty state -->
+  <empty-state
+    wx:elif="{{!loading && teachers.length === 0}}"
+    icon="empty-teacher"
+    title="暂无老师"
+    description="没有找到符合条件的老师"
+  />
+
+  <!-- Teacher list -->
+  <view wx:else class="teacher-list">
+    <teacher-card
+      wx:for="{{teachers}}"
+      wx:key="id"
+      teacher="{{item}}"
+      bindtap="onTeacherTap"
+    />
+    <load-more status="{{loadMoreStatus}}" bindretry="loadMore" />
+  </view>
+</view>

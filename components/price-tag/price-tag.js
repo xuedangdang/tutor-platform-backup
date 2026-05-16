@@ -1,0 +1,1 @@
+Component({ properties: { amount: null, unit: { type: String, value: '¥' }, suffix: { type: String, value: '/小时' }, size: { type: String, value: 'normal' }, color: { type: String, value: '#FF6B35' } } })

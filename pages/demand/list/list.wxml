@@ -1,0 +1,43 @@
+<view class="page">
+  <filter-bar
+    filters="{{filters}}"
+    activeKey="{{activeFilter}}"
+    selectedValues="{{selectedValues}}"
+    bindfilteropen="onFilterOpen"
+    bindfilterclose="onFilterClose"
+    bindreset="onFilterReset"
+  />
+
+  <filter-dropdown
+    visible="{{activeFilter !== ''}}"
+    options="{{activeFilterOptions}}"
+    selectedValue="{{selectedValues[activeFilter]}}"
+    bindconfirm="onFilterConfirm"
+    bindcancel="onFilterClose"
+  />
+
+  <loading wx:if="{{loading && demands.length === 0}}" visible="{{true}}" />
+
+  <empty-state
+    wx:elif="{{!loading && demands.length === 0}}"
+    icon="empty-demand"
+    title="暂无需求"
+    description="还没有人发布家教需求"
+  />
+
+  <view wx:else class="demand-list">
+    <demand-card
+      wx:for="{{demands}}"
+      wx:key="id"
+      demand="{{item}}"
+      bindtap="onDemandTap"
+    />
+    <load-more status="{{loadMoreStatus}}" bindretry="loadMore" />
+  </view>
+
+  <!-- Publish button (floating) -->
+  <view class="publish-btn" bindtap="onPublish">
+    <text class="publish-icon">+</text>
+    <text class="publish-text">发布需求</text>
+  </view>
+</view>

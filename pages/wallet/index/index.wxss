@@ -1,0 +1,29 @@
+.page { min-height: 100vh; background: var(--color-bg); }
+
+.balance-card {
+  background: linear-gradient(135deg, #4A90D9, #357ABD);
+  margin: 20rpx 24rpx; border-radius: var(--radius-lg); padding: 40rpx 30rpx; color: #fff;
+}
+.balance-label { font-size: var(--font-sm); opacity: 0.8; }
+.balance-row { margin: 16rpx 0 24rpx; }
+.balance-value { font-size: 56rpx; font-weight: 700; }
+.balance-eye { font-size: 40rpx; margin-left: 16rpx; }
+.balance-actions { gap: 20rpx; }
+.balance-btn { flex: 1; height: 72rpx; line-height: 72rpx; text-align: center; border-radius: var(--radius-round); font-size: var(--font-md); font-weight: 500; border: none; color: #fff; }
+.balance-btn::after { border: none; }
+.topup-btn { background: rgba(255,255,255,0.25); }
+.withdraw-btn { background: rgba(255,255,255,0.15); }
+
+.summary-row { margin: 0 24rpx 20rpx; gap: 20rpx; }
+.summary-item { flex: 1; background: #fff; border-radius: var(--radius-md); padding: 24rpx; text-align: center; }
+.summary-val { display: block; font-size: var(--font-lg); font-weight: 600; margin-bottom: 6rpx; }
+.summary-val.income { color: var(--color-green); }
+.summary-val.expense { color: var(--color-red); }
+.summary-label { font-size: var(--font-xs); color: var(--color-text-light); }
+
+.tx-section { margin: 0 24rpx; }
+.tx-header { margin-bottom: 16rpx; }
+.tx-title { font-size: var(--font-md); font-weight: 600; }
+.tx-all { font-size: var(--font-sm); color: var(--color-primary); }
+.tx-list { margin: 0; }
+.tx-empty { display: block; text-align: center; padding: 40rpx 0; font-size: var(--font-sm); color: var(--color-text-light); }

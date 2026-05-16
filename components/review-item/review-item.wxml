@@ -1,0 +1,12 @@
+<view class="review-item">
+  <view class="ri-header">
+    <avatar src="{{review.userAvatar}}" name="{{review.userName}}" size="sm" />
+    <text class="ri-name">{{review.userName}}</text>
+    <star-rating rating="{{review.rating}}" size="12" />
+    <text class="ri-time">{{review.createdAt}}</text>
+  </view>
+  <view class="ri-content">{{review.content}}</view>
+  <view wx:if="{{review.tags && review.tags.length}}" class="ri-tags">
+    <tag wx:for="{{review.tags}}" wx:key="*this" text="{{item}}" type="primary" size="small" />
+  </view>
+</view>

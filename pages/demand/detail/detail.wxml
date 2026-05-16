@@ -1,0 +1,69 @@
+<view class="page">
+  <loading wx:if="{{loading}}" visible="{{true}}" />
+
+  <view wx:elif="{{demand}}" class="detail-wrap">
+    <!-- Header -->
+    <view class="dd-header card">
+      <view class="dd-tags">
+        <tag text="{{demand.subjectName}}" type="primary" size="small" />
+        <tag text="{{demand.gradeName}}" type="outline" size="small" />
+        <tag wx:if="{{demand.status === 'matched'}}" text="已匹配" type="success" size="small" />
+        <tag wx:else text="招募中" type="warning" size="small" />
+      </view>
+      <view class="dd-budget">
+        <price-tag amount="{{demand.budgetMin}}-{{demand.budgetMax}}" suffix="/小时" size="large" />
+      </view>
+      <view class="dd-meta">
+        <text>📍 {{demand.locationName}}</text>
+        <text>🕐 {{demand.schedule}}</text>
+      </view>
+    </view>
+
+    <!-- Description -->
+    <view class="dd-section card">
+      <text class="dd-section-title">需求描述</text>
+      <text class="dd-desc">{{demand.description}}</text>
+    </view>
+
+    <!-- Goals -->
+    <view wx:if="{{demand.goals}}" class="dd-section card">
+      <text class="dd-section-title">辅导目标</text>
+      <text class="dd-text">{{demand.goals}}</text>
+    </view>
+
+    <!-- Contact info -->
+    <view class="dd-section card">
+      <text class="dd-section-title">联系方式</text>
+      <view class="dd-contact">
+        <text class="dd-contact-label">发布者</text>
+        <text class="dd-contact-value">{{demand.publisherName}}</text>
+      </view>
+      <view class="dd-contact" bindtap="togglePhone">
+        <text class="dd-contact-label">手机号</text>
+        <text class="dd-contact-value dd-phone">
+          {{showPhone ? demand.contactPhone : (demand.contactPhone ? demand.contactPhone.slice(0,3) + '****' + demand.contactPhone.slice(7) : '')}}
+        </text>
+        <text class="dd-phone-toggle">{{showPhone ? '隐藏' : '查看'}}</text>
+      </view>
+      <text class="dd-contact-tip">登录后可直接联系发布者</text>
+    </view>
+
+    <!-- Time info -->
+    <view class="dd-section card">
+      <text class="dd-section-title">发布时间</text>
+      <text class="dd-text">{{demand.publishTime}}</text>
+      <text wx:if="{{demand.applicantCount > 0}}" class="dd-applicants">已有 {{demand.applicantCount}} 位老师申请</text>
+    </view>
+
+    <view style="height: 140rpx;"></view>
+  </view>
+
+  <!-- Apply button (teacher only) -->
+  <contact-button
+    wx:if="{{demand && !isOwner}}"
+    type="apply"
+    label="立即申请"
+    extraText="申请后家长将看到您的联系方式"
+    bindaction="onApply"
+  />
+</view>

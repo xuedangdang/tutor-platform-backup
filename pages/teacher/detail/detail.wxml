@@ -1,0 +1,94 @@
+<view class="page">
+  <loading wx:if="{{loading}}" visible="{{true}}" />
+
+  <view wx:elif="{{teacher}}" class="detail-wrap">
+    <!-- Header -->
+    <view class="td-header card">
+      <view class="td-header-top flex">
+        <avatar src="{{teacher.avatar}}" name="{{teacher.name}}" size="xl" />
+        <view class="td-header-info">
+          <view class="td-name-row">
+            <text class="td-name">{{teacher.name}}</text>
+            <tag wx:for="{{teacher.teacherProfile.badges}}" wx:key="*this" text="{{item === 'verified' ? '已认证' : '金牌'}}" type="{{item === 'top-rated' ? 'warning' : 'success'}}" size="small" />
+          </view>
+          <text class="td-edu">{{teacher.teacherProfile.university}} · {{teacher.teacherProfile.education}}</text>
+          <view class="td-rating">
+            <star-rating rating="{{teacher.teacherProfile.rating}}" size="14" showScore="{{true}}" />
+            <text class="td-review-count">({{teacher.teacherProfile.reviewCount}}条评价)</text>
+          </view>
+        </view>
+      </view>
+      <view class="td-stats flex">
+        <view class="td-stat">
+          <text class="td-stat-val">{{teacher.teacherProfile.totalOrders}}</text>
+          <text class="td-stat-label">已完成订单</text>
+        </view>
+        <view class="td-stat">
+          <text class="td-stat-val">{{teacher.teacherProfile.rating}}</text>
+          <text class="td-stat-label">综合评分</text>
+        </view>
+        <view class="td-stat">
+          <text class="td-stat-val">{{teacher.teacherProfile.reviewCount}}</text>
+          <text class="td-stat-label">评价数</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Subjects & Prices -->
+    <view class="td-section card">
+      <text class="td-section-title">授课科目及价格</text>
+      <view wx:for="{{teacher.teacherProfile.subjects}}" wx:key="subject" class="td-subject-row flex-between">
+        <view>
+          <text class="td-subject-name">{{item.subjectName}}</text>
+          <text class="td-subject-grade">{{item.gradeName}}</text>
+        </view>
+        <price-tag amount="{{item.price}}" size="normal" />
+      </view>
+    </view>
+
+    <!-- Bio -->
+    <view class="td-section card">
+      <text class="td-section-title">个人简介</text>
+      <text class="td-bio">{{teacher.teacherProfile.bio}}</text>
+    </view>
+
+    <!-- Education & Experience -->
+    <view class="td-section card">
+      <text class="td-section-title">教育背景</text>
+      <text class="td-text">{{teacher.teacherProfile.university}} · {{teacher.teacherProfile.education}}</text>
+    </view>
+
+    <view class="td-section card">
+      <text class="td-section-title">教学经验</text>
+      <text class="td-text">{{teacher.teacherProfile.experience}}</text>
+    </view>
+
+    <!-- Certifications -->
+    <view wx:if="{{teacher.teacherProfile.certifications.length}}" class="td-section card">
+      <text class="td-section-title">资质证书</text>
+      <view class="td-certs">
+        <tag wx:for="{{teacher.teacherProfile.certifications}}" wx:key="*this" text="{{item}}" type="primary" size="small" />
+      </view>
+    </view>
+
+    <!-- Reviews -->
+    <view wx:if="{{teacher.reviews && teacher.reviews.length}}" class="td-section card">
+      <view class="td-section-header flex-between">
+        <text class="td-section-title">学生评价</text>
+        <text class="td-review-total">共{{teacher.totalReviews}}条</text>
+      </view>
+      <review-item wx:for="{{teacher.reviews}}" wx:key="id" review="{{item}}" />
+    </view>
+
+    <!-- Bottom spacer for fixed bar -->
+    <view style="height: 140rpx;"></view>
+  </view>
+
+  <!-- Contact button -->
+  <contact-button
+    wx:if="{{teacher}}"
+    type="contact"
+    price="¥{{minPrice}}/小时起"
+    bindaction="onContact"
+  />
+</view>

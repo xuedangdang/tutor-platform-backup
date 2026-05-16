@@ -1,0 +1,5 @@
+<view class="price-tag size-{{size}}" style="color: {{color}}">
+  <text class="price-unit">{{unit}}</text>
+  <text class="price-amount">{{amount}}</text>
+  <text wx:if="{{suffix}}" class="price-suffix">{{suffix}}</text>
+</view>

@@ -1,0 +1,48 @@
+<view class="page">
+  <view class="form">
+    <view class="form-item">
+      <text class="form-label">辅导科目</text>
+      <picker mode="selector" range="{{subjects}}" range-key="label" data-field="subject" bindchange="onPickerChange">
+        <view class="picker-val">{{form.subject || '请选择科目'}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="form-label">学生年级</text>
+      <picker mode="selector" range="{{grades}}" range-key="label" data-field="grade" bindchange="onPickerChange">
+        <view class="picker-val">{{form.grade || '请选择年级'}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="form-label">上课地区</text>
+      <picker mode="selector" range="{{areas}}" range-key="label" data-field="location" bindchange="onPickerChange">
+        <view class="picker-val">{{form.location || '请选择地区'}}</view>
+      </picker>
+    </view>
+    <view class="form-row">
+      <view class="form-item flex-1">
+        <text class="form-label">最低预算（元/小时）</text>
+        <input class="form-input" type="digit" placeholder="如：100" value="{{form.budgetMin}}" data-field="budgetMin" bindinput="onFieldChange" />
+      </view>
+      <text class="form-sep">—</text>
+      <view class="form-item flex-1">
+        <text class="form-label">最高预算（元/小时）</text>
+        <input class="form-input" type="digit" placeholder="如：200" value="{{form.budgetMax}}" data-field="budgetMax" bindinput="onFieldChange" />
+      </view>
+    </view>
+    <view class="form-item">
+      <text class="form-label">上课时间</text>
+      <input class="form-input" placeholder="如：周六下午14:00-16:00" value="{{form.schedule}}" data-field="schedule" bindinput="onFieldChange" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">辅导目标</text>
+      <input class="form-input" placeholder="如：提高数学成绩，备战中考" value="{{form.goals}}" data-field="goals" bindinput="onFieldChange" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">需求描述</text>
+      <textarea class="form-textarea" placeholder="请详细描述学生情况、辅导需求、对老师的要求等" value="{{form.description}}" data-field="description" bindinput="onFieldChange" maxlength="500" />
+      <text class="char-count">{{form.description.length}}/500</text>
+    </view>
+
+    <button class="btn btn-primary btn-block" bindtap="onSubmit" loading="{{loading}}" style="margin-top: 40rpx;">发布需求</button>
+  </view>
+</view>

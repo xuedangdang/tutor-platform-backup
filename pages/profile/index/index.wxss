@@ -1,0 +1,31 @@
+.page { min-height: 100vh; background: var(--color-bg); padding-bottom: 40rpx; }
+
+/* Not logged in banner */
+.login-banner { display: flex; flex-direction: column; align-items: center; padding: 100rpx 60rpx; background: #fff; }
+.login-avatar { width: 120rpx; height: 120rpx; border-radius: 50%; background: #F0F0F0; display: flex; align-items: center; justify-content: center; margin-bottom: 30rpx; }
+.login-avatar-text { font-size: 48rpx; color: #CCC; }
+.login-text { font-size: var(--font-md); color: var(--color-text-secondary); margin-bottom: 40rpx; }
+.login-btn { background: var(--color-primary); color: #fff; border-radius: var(--radius-round); padding: 16rpx 60rpx; font-size: var(--font-md); border: none; }
+.login-btn::after { border: none; }
+
+/* User header */
+.profile-header { display: flex; align-items: center; gap: 24rpx; padding: 40rpx 30rpx; background: #fff; margin-bottom: 20rpx; }
+.ph-info { flex: 1; }
+.ph-name-row { display: flex; align-items: center; gap: 10rpx; margin-bottom: 6rpx; }
+.ph-name { font-size: var(--font-xl); font-weight: 600; }
+.ph-phone { font-size: var(--font-sm); color: var(--color-text-light); margin-bottom: 8rpx; display: block; }
+.ph-stats { display: flex; gap: 30rpx; }
+.ph-balance { font-size: var(--font-md); font-weight: 600; color: var(--color-orange); }
+
+/* Menu */
+.menu-section { margin-bottom: 20rpx; }
+.menu-title { display: block; font-size: var(--font-sm); color: var(--color-text-light); padding: 10rpx 30rpx; }
+.menu-group { background: #fff; }
+.menu-item { display: flex; align-items: center; padding: 28rpx 30rpx; border-bottom: 1rpx solid #F5F5F5; }
+.menu-item:last-child { border-bottom: none; }
+.menu-item:active { background: #FAFAFA; }
+.menu-icon { font-size: 36rpx; margin-right: 20rpx; }
+.menu-info { flex: 1; }
+.menu-label { display: block; font-size: var(--font-md); color: var(--color-text); margin-bottom: 4rpx; }
+.menu-desc { font-size: var(--font-xs); color: var(--color-text-light); }
+.menu-arrow { font-size: 36rpx; color: #CCC; }

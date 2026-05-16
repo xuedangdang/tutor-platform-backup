@@ -1,0 +1,15 @@
+<view class="page">
+  <view class="form">
+    <view class="form-item"><text class="form-label">您的姓名</text><input class="form-input" value="{{form.name}}" data-field="name" bindinput="onFieldChange" /></view>
+    <view class="form-item"><text class="form-label">孩子姓名</text><input class="form-input" value="{{form.childName}}" data-field="childName" bindinput="onFieldChange" /></view>
+    <view class="form-item">
+      <text class="form-label">孩子年级</text>
+      <picker mode="selector" range="{{grades}}" range-key="label" bindchange="onGradeChange">
+        <view class="picker-val">{{form.childGrade || '请选择年级'}}</view>
+      </picker>
+    </view>
+    <view class="form-item"><text class="form-label">所在学校</text><input class="form-input" value="{{form.childSchool}}" data-field="childSchool" bindinput="onFieldChange" /></view>
+    <view class="form-item"><text class="form-label">家庭地址</text><input class="form-input" value="{{form.address}}" data-field="address" bindinput="onFieldChange" placeholder="如：朝阳区望京花园" /></view>
+    <button class="btn btn-primary btn-block" bindtap="onSave" loading="{{loading}}" style="margin-top: 40rpx;">保存</button>
+  </view>
+</view>

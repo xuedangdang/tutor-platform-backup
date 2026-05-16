@@ -1,0 +1,6 @@
+<view wx:if="{{visible}}" class="loading-wrap">
+  <view wx:if="{{type === 'spinner'}}" class="spinner"></view>
+  <view wx:else class="skeleton">
+    <view wx:for="{{rows}}" wx:key="*this" class="skeleton-row" style="animation-delay: {{item * 0.1}}s"></view>
+  </view>
+</view>

@@ -1,0 +1,18 @@
+<view class="page">
+  <empty-state wx:if="{{!loading && list.length === 0}}" icon="empty-transaction" title="暂无提现记录" />
+
+  <view wx:else class="list">
+    <view wx:for="{{list}}" wx:key="id" class="withdraw-item">
+      <view class="wi-left">
+        <text class="wi-amount">¥{{item.amount}}</text>
+        <text class="wi-account">{{item.accountType === 'wechat' ? '微信' : '银行卡'}} {{item.maskedAccount}}</text>
+      </view>
+      <view class="wi-right">
+        <text class="wi-status" style="color: {{item.status === 'success' ? '#34C759' : item.status === 'failed' ? '#FF3B30' : '#FF9500'}}">
+          {{item.status === 'success' ? '已到账' : item.status === 'failed' ? '失败' : '处理中'}}
+        </text>
+        <text class="wi-time">{{item.createdAt}}</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+<view class="vci-wrap" bindtap="onFocus">
+  <view wx:for="{{codeArray}}" wx:key="index" class="vci-cell {{focused && index === activeIndex ? 'vci-active' : ''}} {{item ? 'vci-filled' : ''}}">
+    <text>{{item}}</text>
+  </view>
+  <input class="vci-input" type="number" maxlength="{{length}}" value="{{value}}" focus="{{focused}}" bindinput="onInput" bindfocus="onFocus" bindblur="onBlur" disabled="{{disabled}}" adjust-position="{{false}}" cursor-spacing="100" />
+</view>

@@ -1,0 +1,30 @@
+<view class="page">
+  <empty-state
+    wx:if="{{!loading && conversations.length === 0}}"
+    icon="empty-message"
+    title="暂无消息"
+    description="联系老师后，聊天记录会显示在这里"
+  />
+
+  <view wx:else class="conv-list">
+    <view
+      wx:for="{{conversations}}"
+      wx:key="id"
+      class="conv-item"
+      data-conversation="{{item}}"
+      bindtap="onChatTap"
+    >
+      <avatar src="{{item.otherAvatar}}" name="{{item.otherUserName}}" size="lg" />
+      <view class="conv-info">
+        <view class="conv-header">
+          <text class="conv-name">{{item.otherUserName}}</text>
+          <text class="conv-time">{{item.updatedAt}}</text>
+        </view>
+        <view class="conv-footer">
+          <text class="conv-msg text-ellipsis">{{item.lastMessage}}</text>
+          <view wx:if="{{item.unreadCount > 0}}" class="conv-badge">{{item.unreadCount > 99 ? '99+' : item.unreadCount}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

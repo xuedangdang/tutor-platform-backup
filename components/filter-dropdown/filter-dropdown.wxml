@@ -1,0 +1,16 @@
+<view wx:if="{{visible}}" class="dropdown-mask" bindtap="onCancel">
+  <view class="dropdown-panel" catchtap="">
+    <view class="dropdown-list">
+      <view
+        wx:for="{{options}}"
+        wx:key="{{valueKey}}"
+        class="dropdown-item {{selectedValue === item[valueKey] ? 'selected' : ''}}"
+        data-value="{{item[valueKey]}}"
+        bindtap="onSelect"
+      >
+        <text>{{item[labelKey]}}</text>
+        <text wx:if="{{selectedValue === item[valueKey]}}" class="check-mark">✓</text>
+      </view>
+    </view>
+  </view>
+</view>

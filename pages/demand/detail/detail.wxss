@@ -1,0 +1,21 @@
+.page { min-height: 100vh; background: var(--color-bg); }
+.detail-wrap { padding-top: 20rpx; }
+
+.dd-header { }
+.dd-tags { display: flex; gap: 8rpx; margin-bottom: 16rpx; }
+.dd-budget { margin-bottom: 16rpx; }
+.dd-meta { display: flex; gap: 20rpx; font-size: var(--font-xs); color: var(--color-text-light); }
+
+.dd-section { margin: 0 24rpx 20rpx; }
+.dd-section-title { display: block; font-size: var(--font-md); font-weight: 600; color: var(--color-text); margin-bottom: 16rpx; }
+.dd-desc { font-size: var(--font-sm); color: var(--color-text-secondary); line-height: 1.8; }
+.dd-text { font-size: var(--font-sm); color: var(--color-text-secondary); line-height: 1.6; }
+
+.dd-contact { display: flex; align-items: center; padding: 12rpx 0; border-bottom: 1rpx solid #F5F5F5; }
+.dd-contact:last-of-type { border-bottom: none; margin-bottom: 12rpx; }
+.dd-contact-label { font-size: var(--font-sm); color: var(--color-text-light); width: 120rpx; }
+.dd-contact-value { font-size: var(--font-sm); color: var(--color-text); flex: 1; }
+.dd-phone { letter-spacing: 2rpx; }
+.dd-phone-toggle { font-size: var(--font-xs); color: var(--color-primary); }
+.dd-contact-tip { font-size: var(--font-xs); color: var(--color-text-light); }
+.dd-applicants { display: block; margin-top: 10rpx; font-size: var(--font-sm); color: var(--color-primary); }

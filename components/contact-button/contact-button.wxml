@@ -1,0 +1,9 @@
+<view class="bottom-bar">
+  <view wx:if="{{price}}" class="cb-price">
+    <text class="cb-price-text">{{price}}</text>
+  </view>
+  <button class="cb-btn {{disabled ? 'btn-disabled' : ''}}" bindtap="onAction" loading="{{loading}}" disabled="{{disabled}}">
+    {{label || (type === 'contact' ? '立即联系' : type === 'apply' ? '立即申请' : type === 'chat' ? '发送消息' : '确认')}}
+  </button>
+  <text wx:if="{{extraText}}" class="cb-extra">{{extraText}}</text>
+</view>

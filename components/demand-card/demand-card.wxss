@@ -1,0 +1,10 @@
+.demand-card { margin: 0 24rpx 20rpx; }
+.dc-header { margin-bottom: 12rpx; }
+.dc-tags { display: flex; gap: 8rpx; }
+.dc-time { font-size: var(--font-xs); color: var(--color-text-light); }
+.dc-budget { margin-bottom: 12rpx; }
+.dc-desc { font-size: var(--font-sm); color: var(--color-text-secondary); line-height: 1.5; margin-bottom: 16rpx; }
+.dc-footer { font-size: var(--font-xs); color: var(--color-text-light); }
+.dc-location { display: flex; gap: 16rpx; }
+.dc-location-text, .dc-schedule { font-size: 22rpx; }
+.dc-applicants { color: var(--color-primary); font-size: 22rpx; }

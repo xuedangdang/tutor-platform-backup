@@ -1,0 +1,24 @@
+<view class="page">
+  <!-- Type filter -->
+  <scroll-view scroll-x class="type-filter">
+    <view class="type-items">
+      <view
+        wx:for="{{typeOptions}}"
+        wx:key="value"
+        class="type-chip {{activeType === item.value ? 'active' : ''}}"
+        data-type="{{item.value}}"
+        bindtap="onTypeTap"
+      >
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <empty-state wx:if="{{!loading && list.length === 0}}" icon="empty-transaction" title="暂无交易记录" />
+
+  <view wx:else class="tx-list card">
+    <transaction-item wx:for="{{list}}" wx:key="id" transaction="{{item}}" />
+  </view>
+
+  <load-more status="{{loadMoreStatus}}" bindretry="loadMore" />
+</view>

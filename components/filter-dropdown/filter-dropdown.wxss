@@ -1,0 +1,5 @@
+.dropdown-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.3); z-index: 50; }
+.dropdown-panel { background: #fff; padding: 20rpx 0; max-height: 500rpx; overflow-y: auto; }
+.dropdown-item { display: flex; align-items: center; justify-content: space-between; padding: 24rpx 40rpx; font-size: var(--font-md); color: var(--color-text); }
+.dropdown-item.selected { color: var(--color-primary); font-weight: 500; }
+.check-mark { color: var(--color-primary); font-size: var(--font-lg); }

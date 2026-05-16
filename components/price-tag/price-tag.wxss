@@ -1,0 +1,6 @@
+.price-tag { display: inline-flex; align-items: baseline; font-weight: 600; }
+.price-unit { font-size: 75%; margin-right: 2rpx; }
+.price-suffix { font-size: 70%; font-weight: 400; color: #999; margin-left: 4rpx; }
+.size-small .price-amount { font-size: 24rpx; }
+.size-normal .price-amount { font-size: 30rpx; }
+.size-large .price-amount { font-size: 40rpx; }

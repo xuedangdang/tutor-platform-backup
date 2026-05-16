@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="msg-list" id="msgList">
+    <view
+      wx:for="{{messages}}"
+      wx:key="id"
+      class="msg-bubble {{item.senderId === userId ? 'msg-self' : 'msg-other'}}"
+    >
+      <text class="msg-text">{{item.content}}</text>
+      <text class="msg-time">{{item.createdAt}}</text>
+    </view>
+    <view wx:if="{{messages.length === 0}}" class="msg-empty">
+      <text>暂无消息，发送第一条消息吧</text>
+    </view>
+  </view>
+
+  <!-- Input bar -->
+  <view class="input-bar">
+    <input class="input-field" type="text" placeholder="输入消息..." value="{{inputText}}" bindinput="onInput" confirm-type="send" bindconfirm="onSend" />
+    <button class="send-btn {{inputText ? 'active' : ''}}" bindtap="onSend" disabled="{{!inputText || sending}}">发送</button>
+  </view>
+</view>

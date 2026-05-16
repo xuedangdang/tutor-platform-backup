@@ -1,0 +1,4 @@
+.star-rating { display: inline-flex; align-items: center; }
+.star { line-height: 1; cursor: pointer; }
+.star-half { position: relative; display: inline-block; overflow: hidden; width: 0.55em; }
+.star-score { margin-left: 6rpx; font-weight: 600; color: #FF9500; }

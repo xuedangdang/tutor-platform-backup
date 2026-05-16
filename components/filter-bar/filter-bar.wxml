@@ -1,0 +1,19 @@
+<view class="filter-bar">
+  <scroll-view scroll-x class="filter-scroll">
+    <view class="filter-items">
+      <view
+        wx:for="{{filters}}"
+        wx:key="key"
+        class="filter-chip {{activeKey === item.key ? 'active' : ''}} {{selectedValues[item.key] ? 'has-value' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onToggle"
+      >
+        <text>{{item.label}}</text>
+        <text class="filter-arrow {{activeKey === item.key ? 'up' : 'down'}}"></text>
+      </view>
+    </view>
+  </scroll-view>
+  <view class="filter-reset" bindtap="onReset">
+    <text>重置</text>
+  </view>
+</view>

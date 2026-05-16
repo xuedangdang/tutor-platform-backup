@@ -1,0 +1,10 @@
+<view wx:if="{{status !== 'hidden'}}" class="load-more">
+  <view wx:if="{{status === 'loading'}}" class="lm-loading">
+    <view class="lm-spinner"></view>
+    <text>{{loadingText}}</text>
+  </view>
+  <text wx:elif="{{status === 'nomore'}}" class="lm-nomore">{{nomoreText}}</text>
+  <view wx:elif="{{status === 'error'}}" class="lm-error" bindtap="onRetry">
+    <text>{{errorText}}</text>
+  </view>
+</view>

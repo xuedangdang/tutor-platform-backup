@@ -1,0 +1,14 @@
+.teacher-card { margin: 0 24rpx 20rpx; }
+.tc-header { display: flex; gap: 20rpx; margin-bottom: 16rpx; }
+.tc-info { flex: 1; overflow: hidden; }
+.tc-name-row { display: flex; align-items: center; gap: 10rpx; margin-bottom: 6rpx; }
+.tc-name { font-size: var(--font-lg); font-weight: 600; color: var(--color-text); }
+.tc-meta { font-size: var(--font-xs); color: var(--color-text-light); margin-bottom: 8rpx; }
+.tc-divider { margin: 0 8rpx; color: #DDD; }
+.tc-subjects { display: flex; gap: 8rpx; flex-wrap: wrap; }
+.tc-footer { margin-bottom: 12rpx; }
+.tc-rating { display: flex; align-items: center; gap: 8rpx; }
+.tc-rating-text { font-size: var(--font-xs); color: var(--color-text-light); }
+.tc-bio { font-size: var(--font-sm); color: var(--color-text-secondary); line-height: 1.5; margin-bottom: 12rpx; }
+.tc-tags { display: flex; flex-wrap: wrap; gap: 6rpx; }
+.tc-tag-text { font-size: 20rpx; color: var(--color-text-light); background: #F5F5F5; padding: 4rpx 10rpx; border-radius: 4rpx; }

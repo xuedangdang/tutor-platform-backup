@@ -1,0 +1,47 @@
+<view class="page">
+  <view class="form">
+    <view class="form-item">
+      <text class="form-label">姓名</text>
+      <input class="form-input" value="{{form.name}}" data-field="name" bindinput="onFieldChange" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">学历</text>
+      <picker mode="selector" range="{{['大专','本科','硕士','博士','其他']}}" data-field="education" bindchange="onFieldChange">
+        <view class="picker-val">{{form.education || '请选择学历'}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="form-label">毕业院校</text>
+      <input class="form-input" value="{{form.university}}" data-field="university" bindinput="onFieldChange" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">个人简介</text>
+      <textarea class="form-textarea" placeholder="介绍您的教学风格和经验" value="{{form.bio}}" data-field="bio" bindinput="onFieldChange" maxlength="300" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">教学经验</text>
+      <textarea class="form-textarea" placeholder="请描述您的教学经历" value="{{form.experience}}" data-field="experience" bindinput="onFieldChange" maxlength="500" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">资质证书（用顿号分隔）</text>
+      <input class="form-input" value="{{form.certifications}}" data-field="certifications" bindinput="onFieldChange" placeholder="如：教师资格证、英语六级" />
+    </view>
+
+    <!-- Subjects -->
+    <view class="section-title">
+      <text>授课科目</text>
+      <text class="add-btn" bindtap="addSubject">+ 添加</text>
+    </view>
+    <view wx:for="{{subjects}}" wx:key="index" class="subject-row">
+      <view class="subject-header flex-between">
+        <text class="subject-index">科目 {{index + 1}}</text>
+        <text wx:if="{{subjects.length > 1}}" class="remove-btn" data-index="{{index}}" bindtap="removeSubject">删除</text>
+      </view>
+      <input class="form-input" placeholder="科目名称" value="{{item.subject}}" data-index="{{index}}" data-field="subject" bindinput="onSubjectChange" />
+      <input class="form-input" placeholder="年级" value="{{item.grade}}" data-index="{{index}}" data-field="grade" bindinput="onSubjectChange" style="margin: 16rpx 0" />
+      <input class="form-input" type="digit" placeholder="课时费（元/小时）" value="{{item.price}}" data-index="{{index}}" data-field="price" bindinput="onSubjectChange" />
+    </view>
+
+    <button class="btn btn-primary btn-block" bindtap="onSave" loading="{{loading}}" style="margin-top: 40rpx;">保存</button>
+  </view>
+</view>

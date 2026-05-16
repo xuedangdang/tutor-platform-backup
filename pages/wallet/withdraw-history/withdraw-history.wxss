@@ -1,0 +1,7 @@
+.page { min-height: 100vh; background: #fff; }
+.withdraw-item { display: flex; justify-content: space-between; align-items: center; padding: 28rpx 30rpx; border-bottom: 1rpx solid #F5F5F5; }
+.wi-amount { display: block; font-size: var(--font-lg); font-weight: 600; color: var(--color-text); margin-bottom: 6rpx; }
+.wi-account { font-size: var(--font-xs); color: var(--color-text-light); }
+.wi-right { text-align: right; }
+.wi-status { display: block; font-size: var(--font-sm); font-weight: 500; margin-bottom: 6rpx; }
+.wi-time { font-size: var(--font-xs); color: var(--color-text-light); }

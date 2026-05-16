@@ -1,0 +1,1 @@
+Component({ properties: { visible: { type: Boolean, value: true }, type: { type: String, value: 'spinner' }, skeletonRows: { type: Number, value: 3 } }, data: { rows: [] }, lifetimes: { attached() { this.setData({ rows: Array.from({ length: this.properties.skeletonRows }, (_, i) => i) }) } } })

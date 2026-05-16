@@ -1,0 +1,20 @@
+.page { min-height: 100vh; background: #fff; padding: 40rpx 30rpx; }
+.topup-header { margin-bottom: 40rpx; }
+.topup-title { font-size: var(--font-lg); font-weight: 600; }
+
+.amount-grid { display: flex; flex-wrap: wrap; gap: 20rpx; margin-bottom: 40rpx; }
+.amount-item {
+  width: calc(33.33% - 14rpx); padding: 30rpx 0; text-align: center;
+  border: 2rpx solid var(--color-border); border-radius: var(--radius-md);
+  transition: all 0.2s;
+}
+.amount-item.selected { border-color: var(--color-primary); background: var(--color-primary-bg); }
+.amount-num { font-size: var(--font-lg); font-weight: 600; color: var(--color-text); }
+
+.custom-label { display: block; font-size: var(--font-sm); color: var(--color-text-light); margin-bottom: 16rpx; }
+.custom-wrap { display: flex; align-items: center; border-bottom: 2rpx solid var(--color-border); padding-bottom: 12rpx; }
+.custom-unit { font-size: var(--font-xl); font-weight: 600; color: var(--color-text); margin-right: 12rpx; }
+.custom-field { flex: 1; font-size: var(--font-xl); font-weight: 600; }
+
+.topup-btn-wrap { margin-top: 60rpx; }
+.topup-tip { display: block; text-align: center; font-size: var(--font-xs); color: var(--color-text-light); margin-top: 20rpx; }

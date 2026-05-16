@@ -1,0 +1,8 @@
+.tag { display: inline-block; padding: 4rpx 12rpx; border-radius: 6rpx; font-size: 22rpx; line-height: 1.4; }
+.size-normal { font-size: 22rpx; padding: 4rpx 14rpx; }
+.size-small { font-size: 20rpx; padding: 2rpx 10rpx; }
+.tag-default { background: #F0F0F0; color: #666; }
+.tag-primary { background: #EDF3FB; color: var(--color-primary); }
+.tag-success { background: #E8F8EE; color: var(--color-green); }
+.tag-warning { background: #FFF3E8; color: #FF9500; }
+.tag-outline { background: transparent; color: var(--color-primary); border: 1rpx solid var(--color-primary); }

@@ -1,0 +1,1 @@
+{"navigationBarTitleText":"交易记录","usingComponents":{"transaction-item":"/components/transaction-item/transaction-item","load-more":"/components/load-more/load-more","empty-state":"/components/empty-state/empty-state"}}

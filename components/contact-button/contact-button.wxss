@@ -1,0 +1,6 @@
+.bottom-bar { display: flex; align-items: center; gap: 20rpx; }
+.cb-price { flex-shrink: 0; }
+.cb-price-text { font-size: var(--font-lg); font-weight: 600; color: var(--color-orange); }
+.cb-btn { flex: 1; height: 80rpx; line-height: 80rpx; background: var(--color-primary); color: #fff; font-size: var(--font-md); font-weight: 500; border-radius: var(--radius-md); border: none; }
+.cb-btn::after { border: none; }
+.cb-extra { font-size: var(--font-xs); color: var(--color-text-light); text-align: center; display: block; margin-top: 8rpx; }

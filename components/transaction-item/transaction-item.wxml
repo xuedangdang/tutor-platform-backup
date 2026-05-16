@@ -1,0 +1,13 @@
+<view class="tx-item" bindtap="onTap">
+  <text class="tx-icon">{{iconMap[transaction.type] || '📋'}}</text>
+  <view class="tx-info">
+    <text class="tx-desc">{{transaction.description || typeMap[transaction.type]}}</text>
+    <text class="tx-time">{{transaction.createdAt}}</text>
+  </view>
+  <view class="tx-right">
+    <text class="tx-amount {{transaction.amount >= 0 ? 'income' : 'expense'}}">
+      {{transaction.amount >= 0 ? '+' : ''}}{{transaction.amount}}
+    </text>
+    <text class="tx-status" style="color: {{statusColorMap[transaction.status]}}">{{statusMap[transaction.status]}}</text>
+  </view>
+</view>

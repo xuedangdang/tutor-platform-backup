@@ -1,0 +1,7 @@
+<view class="avatar-wrap size-{{size}}">
+  <image wx:if="{{src && !showFallback}}" class="avatar-img" src="{{src}}" mode="aspectFill" binderror="onError" />
+  <view wx:else class="avatar-fallback bg-{{badge}}">
+    <text class="avatar-initial">{{name ? name.charAt(0) : '?'}}</text>
+  </view>
+  <view wx:if="{{badge}}" class="avatar-badge badge-{{badge}}"></view>
+</view>

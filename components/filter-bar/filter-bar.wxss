@@ -1,0 +1,15 @@
+.filter-bar { display: flex; align-items: center; background: #fff; padding: 0 24rpx; border-bottom: 1rpx solid var(--color-border); position: sticky; top: 0; z-index: 10; }
+.filter-scroll { flex: 1; white-space: nowrap; }
+.filter-items { display: inline-flex; gap: 8rpx; padding: 16rpx 0; }
+.filter-chip {
+  display: inline-flex; align-items: center; gap: 4rpx;
+  padding: 10rpx 20rpx; border-radius: var(--radius-round);
+  background: #F5F5F5; font-size: var(--font-sm); color: var(--color-text-secondary);
+  white-space: nowrap; transition: all 0.2s;
+}
+.filter-chip.active { background: var(--color-primary-bg); color: var(--color-primary); }
+.filter-chip.has-value { color: var(--color-primary); }
+.filter-arrow { display: inline-block; width: 0; height: 0; border-left: 8rpx solid transparent; border-right: 8rpx solid transparent; }
+.filter-arrow.down { border-top: 8rpx solid #999; margin-top: 4rpx; }
+.filter-arrow.up { border-bottom: 8rpx solid var(--color-primary); margin-bottom: 4rpx; }
+.filter-reset { padding: 16rpx 0 16rpx 16rpx; font-size: var(--font-sm); color: var(--color-text-light); flex-shrink: 0; }
