@@ -7,6 +7,7 @@ Component({
     valueKey: { type: String, value: 'value' }
   },
   methods: {
+    noop() {},
     onSelect(e) {
       const value = e.currentTarget.dataset.value
       this.triggerEvent('confirm', { value })

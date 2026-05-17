@@ -23,7 +23,7 @@ App({
   },
 
   onLaunch(options) {
-    this.globalData.systemInfo = wx.getSystemInfoSync()
+    this.globalData.systemInfo = { ...wx.getDeviceInfo(), ...wx.getWindowInfo() }
     this.globalData.launchOptions = options
 
     // Try restore session from storage

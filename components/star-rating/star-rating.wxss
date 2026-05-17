@@ -1,4 +1,23 @@
-.star-rating { display: inline-flex; align-items: center; }
-.star { line-height: 1; cursor: pointer; }
-.star-half { position: relative; display: inline-block; overflow: hidden; width: 0.55em; }
-.star-score { margin-left: 6rpx; font-weight: 600; color: #FF9500; }
+.star-rating {
+  display: inline-flex;
+  align-items: center;
+}
+.star {
+  line-height: 1;
+  color: #F59E0B;
+}
+.star-empty {
+  color: #E2E8F0;
+}
+.star-half {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  width: 0.55em;
+}
+.star-score {
+  margin-left: 8rpx;
+  font-weight: var(--font-weight-bold);
+  color: #F59E0B;
+  font-size: var(--font-sm);
+}

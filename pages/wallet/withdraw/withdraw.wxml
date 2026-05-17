@@ -12,15 +12,15 @@
     </view>
     <view class="form-item">
       <text class="form-label">户名</text>
-      <input class="form-input" placeholder="真实姓名" value="{{accountName}}" bindinput="onAccountName" />
+      <input class="form-input" placeholder="真实姓名" value="{{accountName}}" bindinput="onAccountNameInput" />
     </view>
     <view class="form-item">
       <text class="form-label">{{bindType === 'wechat' ? '微信号' : '银行卡号'}}</text>
-      <input class="form-input" type="{{bindType === 'bank' ? 'number' : 'text'}}" placeholder="{{bindType === 'wechat' ? '绑定的微信号' : '银行卡号'}}" value="{{accountNumber}}" bindinput="onAccountNumber" />
+      <input class="form-input" type="{{bindType === 'bank' ? 'number' : 'text'}}" placeholder="{{bindType === 'wechat' ? '绑定的微信号' : '银行卡号'}}" value="{{accountNumber}}" bindinput="onAccountNumberInput" />
     </view>
     <view wx:if="{{bindType === 'bank'}}" class="form-item">
       <text class="form-label">开户行</text>
-      <input class="form-input" placeholder="如：中国工商银行" value="{{bankName}}" bindinput="onBankName" />
+      <input class="form-input" placeholder="如：中国工商银行" value="{{bankName}}" bindinput="onBankNameInput" />
     </view>
     <button class="btn btn-primary btn-block" bindtap="onBindAccount" loading="{{loading}}">确认绑定</button>
   </view>

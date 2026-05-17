@@ -1,21 +1,37 @@
-<view class="demand-card card" bindtap="onTap">
+<view class="demand-card card card-press" bindtap="onTap">
   <view class="dc-header flex-between">
     <view class="dc-tags">
       <tag text="{{demand.subjectName}}" type="primary" size="small" />
       <tag text="{{demand.gradeName}}" type="outline" size="small" />
-      <tag wx:if="{{demand.status === 'matched'}}" text="已匹配" type="success" size="small" />
+      <view wx:if="{{demand.status === 'matched'}}" class="dc-status matched">已匹配</view>
+      <view wx:else class="dc-status open">招募中</view>
     </view>
     <text class="dc-time">{{demand.publishTime}}</text>
   </view>
+
   <view class="dc-budget">
-    <price-tag amount="{{demand.budgetMin}}-{{demand.budgetMax}}" suffix="/小时" size="normal" />
+    <price-tag
+      amount="{{demand.budgetMin}}-{{demand.budgetMax}}"
+      suffix="/小时"
+      size="normal"
+    />
   </view>
+
   <view class="dc-desc text-ellipsis-2">{{demand.description}}</view>
-  <view class="dc-footer flex-between">
-    <view class="dc-location">
-      <text class="dc-location-text">📍 {{demand.locationName}}</text>
-      <text class="dc-schedule">🕐 {{demand.schedule}}</text>
+
+  <view class="dc-footer">
+    <view class="dc-meta">
+      <view class="dc-meta-item">
+        <text class="dc-meta-icon">📍</text>
+        <text>{{demand.locationName}}</text>
+      </view>
+      <view class="dc-meta-item">
+        <text class="dc-meta-icon">🕐</text>
+        <text>{{demand.schedule}}</text>
+      </view>
     </view>
-    <text wx:if="{{demand.applicantCount > 0}}" class="dc-applicants">{{demand.applicantCount}}人申请</text>
+    <text wx:if="{{demand.applicantCount > 0}}" class="dc-applicants"
+      >{{demand.applicantCount}} 人申请</text
+    >
   </view>
 </view>

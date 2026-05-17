@@ -1,32 +1,69 @@
-<view class="teacher-card card" bindtap="onTap">
+<view class="teacher-card card card-press" bindtap="onTap">
   <view class="tc-header">
     <avatar src="{{teacher.avatar}}" name="{{teacher.name}}" size="lg" />
     <view class="tc-info">
       <view class="tc-name-row">
         <text class="tc-name">{{teacher.name}}</text>
-        <tag wx:for="{{teacher.teacherProfile.badges}}" wx:key="*this" text="{{item === 'verified' ? '已认证' : '金牌'}}" type="{{item === 'top-rated' ? 'warning' : 'success'}}" size="small" />
+        <tag
+          wx:for="{{teacher.teacherProfile.badges}}"
+          wx:key="*this"
+          text="{{item === 'verified' ? '已认证' : '金牌'}}"
+          type="{{item === 'top-rated' ? 'warning' : 'success'}}"
+          size="small"
+        />
       </view>
       <view class="tc-meta">
         <text>{{teacher.teacherProfile.university}}</text>
-        <text class="tc-divider">|</text>
+        <view class="tc-divider"></view>
         <text>{{teacher.teacherProfile.education}}</text>
       </view>
       <view class="tc-subjects">
-        <tag wx:for="{{teacher.teacherProfile.subjects}}" wx:key="subject" wx:if="{{index < 3}}" text="{{item.subjectName}}" type="primary" size="small" />
+        <tag
+          wx:for="{{teacher.teacherProfile.subjects}}"
+          wx:key="*this"
+          wx:if="{{index < 3}}"
+          text="{{item.subjectName}}"
+          type="primary"
+          size="small"
+        />
       </view>
     </view>
   </view>
+
+  <!-- Stats -->
+  <view class="tc-stats">
+    <view class="tc-stat">
+      <text class="tc-stat-val">{{teacher.teacherProfile.totalOrders}}</text>
+      <text class="tc-stat-label">已授课程</text>
+    </view>
+    <view class="tc-stat">
+      <text class="tc-stat-val">{{teacher.teacherProfile.rating}}</text>
+      <text class="tc-stat-label">评分</text>
+    </view>
+    <view class="tc-stat">
+      <text class="tc-stat-val">{{teacher.teacherProfile.reviewCount}}</text>
+      <text class="tc-stat-label">评价</text>
+    </view>
+  </view>
+
+  <!-- Rating & Price -->
   <view class="tc-footer flex-between">
     <view class="tc-rating" wx:if="{{showRate}}">
       <star-rating rating="{{teacher.teacherProfile.rating}}" size="14" />
-      <text class="tc-rating-text">{{teacher.teacherProfile.rating}} ({{teacher.teacherProfile.reviewCount}}条评价)</text>
+      <text class="tc-rating-text">{{teacher.teacherProfile.rating}}分 ({{teacher.teacherProfile.reviewCount}}条)</text>
     </view>
-    <view class="tc-price">
-      <price-tag amount="{{teacher.teacherProfile.subjects[0].price}}" size="normal" />
-    </view>
+    <price-tag amount="{{teacher.teacherProfile.subjects[0].price}}" size="normal" />
   </view>
+
+  <!-- Bio -->
   <view class="tc-bio text-ellipsis">{{teacher.teacherProfile.bio}}</view>
+
+  <!-- All subjects -->
   <view class="tc-tags">
-    <text wx:for="{{teacher.teacherProfile.subjects}}" wx:key="subject" class="tc-tag-text">{{item.subjectName}} · {{item.gradeName}} · ¥{{item.price}}/h</text>
+    <text
+      wx:for="{{teacher.teacherProfile.subjects}}"
+      wx:key="subject"
+      class="tc-tag-text"
+    >{{item.subjectName}} · {{item.gradeName}} · ¥{{item.price}}/h</text>
   </view>
 </view>

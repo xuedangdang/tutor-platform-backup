@@ -30,6 +30,9 @@ Page({
   },
 
   onAmountInput(e) { this.setData({ amount: e.detail.value }) },
+  onAccountNameInput(e) { this.setData({ accountName: e.detail.value }) },
+  onAccountNumberInput(e) { this.setData({ accountNumber: e.detail.value }) },
+  onBankNameInput(e) { this.setData({ bankName: e.detail.value }) },
 
   onTypeChange(e) { this.setData({ bindType: e.currentTarget.dataset.type }) },
 

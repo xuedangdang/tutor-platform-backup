@@ -1,10 +1,80 @@
-.page { min-height: 100vh; background: var(--color-bg); }
-.user-info { background: #fff; padding: 40rpx 30rpx; margin-bottom: 20rpx; text-align: center; }
-.user-name { display: block; font-size: var(--font-xl); font-weight: 600; margin-bottom: 8rpx; }
-.user-role { font-size: var(--font-sm); color: var(--color-text-light); }
-.menu-group { background: #fff; margin-bottom: 20rpx; }
-.menu-item { display: flex; align-items: center; padding: 28rpx 30rpx; border-bottom: 1rpx solid #F5F5F5; }
-.menu-item:last-child { border-bottom: none; }
-.menu-icon { font-size: 36rpx; margin-right: 20rpx; }
-.menu-label { flex: 1; font-size: var(--font-md); color: var(--color-text); }
-.menu-arrow { font-size: 36rpx; color: #CCC; }
+.page {
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+.user-info {
+  background: var(--color-primary-gradient-warm);
+  padding: 50rpx 30rpx;
+  text-align: center;
+  border-radius: 0 0 50rpx 50rpx;
+  position: relative;
+  overflow: hidden;
+}
+.user-info::after {
+  content: '';
+  position: absolute;
+  top: -30rpx;
+  right: -20rpx;
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+}
+.user-name,
+.user-role {
+  position: relative;
+  z-index: 1;
+}
+.user-name {
+  display: block;
+  font-size: var(--font-xl);
+  font-weight: var(--font-weight-bold);
+  color: #fff;
+  margin-bottom: 8rpx;
+}
+.user-role {
+  font-size: var(--font-sm);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.menu-group {
+  background: #fff;
+  margin: 20rpx 24rpx;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 24rpx;
+  border-bottom: 1rpx solid var(--color-border-light);
+  transition: background var(--transition-fast);
+}
+.menu-item:last-child {
+  border-bottom: none;
+}
+.menu-item:active {
+  background: var(--color-bg);
+}
+.menu-icon {
+  font-size: 32rpx;
+  margin-right: 20rpx;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary-bg);
+}
+.menu-label {
+  flex: 1;
+  font-size: var(--font-md);
+  color: var(--color-text);
+}
+.menu-arrow {
+  font-size: 32rpx;
+  color: var(--color-border);
+}

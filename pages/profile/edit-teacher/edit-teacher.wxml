@@ -6,7 +6,7 @@
     </view>
     <view class="form-item">
       <text class="form-label">学历</text>
-      <picker mode="selector" range="{{['大专','本科','硕士','博士','其他']}}" data-field="education" bindchange="onFieldChange">
+      <picker mode="selector" range="{{['大专','本科','硕士','博士','其他']}}" bindchange="onEducationChange">
         <view class="picker-val">{{form.education || '请选择学历'}}</view>
       </picker>
     </view>
@@ -32,7 +32,7 @@
       <text>授课科目</text>
       <text class="add-btn" bindtap="addSubject">+ 添加</text>
     </view>
-    <view wx:for="{{subjects}}" wx:key="index" class="subject-row">
+    <view wx:for="{{subjects}}" wx:key="*this" class="subject-row">
       <view class="subject-header flex-between">
         <text class="subject-index">科目 {{index + 1}}</text>
         <text wx:if="{{subjects.length > 1}}" class="remove-btn" data-index="{{index}}" bindtap="removeSubject">删除</text>

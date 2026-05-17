@@ -4,24 +4,39 @@
     <view class="login-avatar">
       <text class="login-avatar-text">?</text>
     </view>
-    <text class="login-text">点击登录，体验完整功能</text>
+    <text class="login-text">登录后体验完整功能</text>
     <button class="login-btn" bindtap="onTapLogin">登录 / 注册</button>
   </view>
 
   <!-- Logged in -->
   <block wx:else>
-    <!-- User header -->
+    <!-- Profile header with gradient -->
     <view class="profile-header">
-      <avatar src="{{profile.avatar}}" name="{{profile.name}}" size="xl" />
-      <view class="ph-info">
-        <view class="ph-name-row">
-          <text class="ph-name">{{profile.name}}</text>
-          <tag text="{{role === 'teacher' ? '老师' : '家长'}}" type="primary" size="small" />
+      <view class="ph-main">
+        <avatar src="{{profile.avatar}}" name="{{profile.name}}" size="xl" />
+        <view class="ph-info">
+          <view class="ph-name-row">
+            <text class="ph-name">{{profile.name}}</text>
+            <tag
+              text="{{role === 'teacher' ? '老师' : '家长'}}"
+              type="primary"
+              size="small"
+            />
+          </view>
+          <text class="ph-phone">{{profile.phone}}</text>
         </view>
-        <text class="ph-phone">{{profile.phone}}</text>
-        <view class="ph-stats" wx:if="{{wallet}}">
-          <text class="ph-balance">余额 ¥{{wallet.balance.toFixed(2)}}</text>
+      </view>
+      <view
+        wx:if="{{wallet}}"
+        class="ph-wallet"
+        data-url="/pages/wallet/index/index"
+        bindtap="onMenuTap"
+      >
+        <view>
+          <text class="ph-wallet-label">账户余额</text>
+          <text class="ph-balance">¥{{wallet.balance.toFixed(2)}}</text>
         </view>
+        <text class="ph-wallet-arrow">›</text>
       </view>
     </view>
 
@@ -37,7 +52,9 @@
           data-url="{{menu.url}}"
           bindtap="onMenuTap"
         >
-          <text class="menu-icon">{{menu.icon}}</text>
+          <view class="menu-icon-wrap menu-icon-bg{{menu.iconBg || 1}}">
+            <text>{{menu.icon}}</text>
+          </view>
           <view class="menu-info">
             <text class="menu-label">{{menu.label}}</text>
             <text class="menu-desc">{{menu.desc}}</text>

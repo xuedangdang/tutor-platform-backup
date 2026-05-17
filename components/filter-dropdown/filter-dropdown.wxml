@@ -1,5 +1,5 @@
 <view wx:if="{{visible}}" class="dropdown-mask" bindtap="onCancel">
-  <view class="dropdown-panel" catchtap="">
+  <view class="dropdown-panel" catchtap="noop">
     <view class="dropdown-list">
       <view
         wx:for="{{options}}"

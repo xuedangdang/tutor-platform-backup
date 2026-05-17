@@ -31,6 +31,11 @@ Page({
     this.setData({ ['form.' + field]: e.detail.value })
   },
 
+  onEducationChange(e) {
+    const list = ['大专', '本科', '硕士', '博士', '其他']
+    this.setData({ 'form.education': list[e.detail.value] })
+  },
+
   addSubject() {
     this.setData({ subjects: [...this.data.subjects, { subject: '', grade: '', price: '' }] })
   },

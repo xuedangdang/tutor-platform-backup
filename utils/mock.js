@@ -68,13 +68,16 @@ function generateTeacherProfile(userId) {
     role: 'teacher',
     location: randomPick(AREAS.filter(a => a.value)),
     teacherProfile: {
-      subjects: subjects.map(s => ({
-        subject: s.value,
-        subjectName: s.label,
-        grade: randomPick(grades).value,
-        gradeName: randomPick(grades).label,
-        price: hourlyRate + randomInt(-20, 50)
-      })),
+      subjects: subjects.map(s => {
+        const grade = randomPick(grades)
+        return {
+          subject: s.value,
+          subjectName: s.label,
+          grade: grade.value,
+          gradeName: grade.label,
+          price: hourlyRate + randomInt(-20, 50)
+        }
+      }),
       bio: `${randomInt(3, 10)}年教学经验，专注${subjects.map(s => s.label).join('/')}辅导。教学风格生动有趣，善于发现学生薄弱环节，制定针对性提升方案。已辅导${randomInt(50, 300)}名学生，深受好评。`,
       education: randomPick(['本科', '硕士', '博士']),
       university: randomPick(UNIVERSITIES),

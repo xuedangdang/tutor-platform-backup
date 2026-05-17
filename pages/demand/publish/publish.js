@@ -18,7 +18,8 @@ Page({
   },
 
   onPickerChange(e) {
-    const { field, index } = e.currentTarget.dataset
+    const field = e.currentTarget.dataset.field
+    const index = e.detail.value
     const list = field === 'subject' ? this.data.subjects : field === 'grade' ? this.data.grades : this.data.areas
     const form = { ...this.data.form, [field]: list[index].value }
     this.setData({ form })

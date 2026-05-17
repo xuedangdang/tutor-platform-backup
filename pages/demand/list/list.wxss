@@ -1,12 +1,38 @@
-.page { min-height: 100vh; background: var(--color-bg); }
-.demand-list { padding-top: 20rpx; padding-bottom: 120rpx; }
-
-.publish-btn {
-  position: fixed; bottom: 120rpx; right: 30rpx;
-  display: flex; align-items: center; gap: 8rpx;
-  background: var(--color-primary); color: #fff;
-  padding: 20rpx 32rpx; border-radius: var(--radius-round);
-  box-shadow: 0 4rpx 16rpx rgba(74,144,217,0.4); z-index: 50;
+.page {
+  min-height: 100vh;
+  background: var(--color-bg);
 }
-.publish-icon { font-size: 36rpx; font-weight: 300; }
-.publish-text { font-size: var(--font-sm); }
+.demand-list {
+  padding-top: 16rpx;
+  padding-bottom: 140rpx;
+}
+
+/* FAB */
+.publish-btn {
+  position: fixed;
+  bottom: 140rpx;
+  right: 30rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: var(--color-primary-gradient);
+  color: #fff;
+  padding: 22rpx 36rpx;
+  border-radius: var(--radius-round);
+  box-shadow: var(--shadow-primary);
+  z-index: 50;
+  font-weight: var(--font-weight-semibold);
+  transition: transform 0.15s ease;
+}
+.publish-btn:active {
+  transform: scale(0.95);
+  box-shadow: var(--shadow-md);
+}
+.publish-icon {
+  font-size: 36rpx;
+  font-weight: 300;
+  line-height: 1;
+}
+.publish-text {
+  font-size: var(--font-sm);
+}

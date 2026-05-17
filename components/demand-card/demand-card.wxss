@@ -1,10 +1,98 @@
-.demand-card { margin: 0 24rpx 20rpx; }
-.dc-header { margin-bottom: 12rpx; }
-.dc-tags { display: flex; gap: 8rpx; }
-.dc-time { font-size: var(--font-xs); color: var(--color-text-light); }
-.dc-budget { margin-bottom: 12rpx; }
-.dc-desc { font-size: var(--font-sm); color: var(--color-text-secondary); line-height: 1.5; margin-bottom: 16rpx; }
-.dc-footer { font-size: var(--font-xs); color: var(--color-text-light); }
-.dc-location { display: flex; gap: 16rpx; }
-.dc-location-text, .dc-schedule { font-size: 22rpx; }
-.dc-applicants { color: var(--color-primary); font-size: 22rpx; }
+.demand-card {
+  margin: 0 24rpx 20rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Accent stripe */
+.demand-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6rpx;
+  background: var(--color-accent-gradient);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+/* ── Header ── */
+.dc-header {
+  margin-bottom: 14rpx;
+}
+.dc-tags {
+  display: flex;
+  gap: 8rpx;
+  flex-wrap: wrap;
+}
+.dc-time {
+  font-size: var(--font-xs);
+  color: var(--color-text-light);
+  flex-shrink: 0;
+  margin-left: 12rpx;
+}
+
+/* ── Budget ── */
+.dc-budget {
+  margin-bottom: 14rpx;
+  padding: 12rpx 0;
+}
+
+/* ── Description ── */
+.dc-desc {
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 16rpx;
+}
+
+/* ── Meta row ── */
+.dc-meta {
+  display: flex;
+  gap: 16rpx;
+  padding-top: 14rpx;
+  border-top: 1rpx solid var(--color-border-light);
+}
+.dc-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  font-size: 22rpx;
+  color: var(--color-text-light);
+}
+.dc-meta-icon {
+  font-size: 22rpx;
+}
+
+/* ── Footer ── */
+.dc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14rpx;
+  border-top: 1rpx solid var(--color-border-light);
+}
+.dc-applicants {
+  font-size: 22rpx;
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+  background: var(--color-primary-bg);
+  padding: 6rpx 16rpx;
+  border-radius: var(--radius-round);
+}
+
+/* Status indicator */
+.dc-status {
+  font-size: 22rpx;
+  font-weight: var(--font-weight-medium);
+  padding: 4rpx 14rpx;
+  border-radius: var(--radius-round);
+}
+.dc-status.open {
+  background: var(--color-success-light);
+  color: var(--color-success);
+}
+.dc-status.matched {
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
+}

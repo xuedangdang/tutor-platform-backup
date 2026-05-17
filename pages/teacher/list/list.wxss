@@ -1,2 +1,8 @@
-.page { min-height: 100vh; background: var(--color-bg); }
-.teacher-list { padding-top: 20rpx; }
+.page {
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+.teacher-list {
+  padding-top: 16rpx;
+  padding-bottom: 20rpx;
+}
